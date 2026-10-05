@@ -132,6 +132,11 @@ return {
 			}
 
 			local qmlls_config = {}
+			local symfony_config = {
+				init_options = {
+					workspaceTrust = true,
+				},
+			}
 
 			vim.lsp.config("vtsls", vtsls_config)
 			vim.lsp.config("vue_ls", vue_ls_config)
@@ -142,6 +147,7 @@ return {
 			vim.lsp.config("twiggy_language_server", twiggy_language_server_config)
 			vim.lsp.config("prettier", prettier_config)
 			vim.lsp.config("qmlls", qmlls_config)
+			vim.lsp.config("symfony_lsp", symfony_config)
 			vim.lsp.enable({
 				"vtsls",
 				"vue_ls",
@@ -154,6 +160,7 @@ return {
 				"html",
 				"prettier",
 				"qmlls",
+				"symfony_lsp",
 			}) -- If using `ts_ls` replace `vtsls` to `ts_ls`
 
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
