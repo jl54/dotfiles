@@ -132,3 +132,12 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+gitdirty() {
+  find "${1:-.}" -name .git -prune -print 2>/dev/null | while read -r g; do
+    r=${g%/.git}
+    changes=$(git -C "$r" status --porcelain | wc -l)
+    ahead=$(git -C "$r" rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)
+    (( changes || ahead )) && printf '%s  \e[33m%s changed\e[0m  \e[36m%s unpushed\e[0m\n' "$r" "$changes" "$ahead"
+  done
+}
