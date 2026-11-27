@@ -138,6 +138,24 @@ return {
 				},
 			}
 
+			local intelephense_config = {
+				settings = {
+					intelephense = {
+						environment = {
+							phpVersion = "8.5.0",
+						},
+						stubs = {
+							"Core",
+							"standard",
+							"xsl",
+							"dom",
+							"libxml",
+							-- your other stubs
+						},
+					},
+				},
+			}
+
 			vim.lsp.config("vtsls", vtsls_config)
 			vim.lsp.config("vue_ls", vue_ls_config)
 			vim.lsp.config("gopls", gopls_config)
@@ -148,6 +166,7 @@ return {
 			vim.lsp.config("prettier", prettier_config)
 			vim.lsp.config("qmlls", qmlls_config)
 			vim.lsp.config("symfony_lsp", symfony_config)
+			vim.lsp.config("intelephense", intelephense_config)
 			vim.lsp.enable({
 				"vtsls",
 				"vue_ls",
@@ -161,6 +180,7 @@ return {
 				"prettier",
 				"qmlls",
 				"symfony_lsp",
+				"intelephense",
 			}) -- If using `ts_ls` replace `vtsls` to `ts_ls`
 
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
