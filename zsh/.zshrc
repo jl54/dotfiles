@@ -133,6 +133,9 @@ case ":$PATH:" in
 esac
 # pnpm end
 
+# go bin
+export PATH=$PATH:$HOME/go/bin
+
 gitdirty() {
   find "${1:-.}" -name .git -prune -print 2>/dev/null | while read -r g; do
     r=${g%/.git}
