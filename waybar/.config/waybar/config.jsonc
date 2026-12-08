@@ -2,7 +2,7 @@
     "layer": "top",
     "modules-left": ["hyprland/workspaces", "cpu", "memory", "custom/music"],
     "modules-center": ["clock"],
-    "modules-right": ["bluetooth", "network#eth", "pulseaudio"],
+    "modules-right": ["bluetooth", "network#eth", "pulseaudio", "battery"],
     "sway/window": {
         "max-length": 50,
     },
@@ -39,6 +39,18 @@
         "tooltip-format-disconnected": "Disconnected",
         "max-length": 50,
     },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": "{capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-full": " {capacity}%",
+        "format-icons": ["", "", ""]
+	},
     "bluetooth": {
         "format": "󰂲",
         "format-on": "{icon}",
