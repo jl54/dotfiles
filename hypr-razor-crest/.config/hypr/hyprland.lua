@@ -1,28 +1,3 @@
--- Hyprland Lua config.
--- Refer to the wiki for more information.
--- https://wiki.hypr.land/Configuring/Start/
-
--- You can (and should!!) split this configuration into multiple files
--- Create your files separately and then require them like this:
--- require("myColors")
-
------------------
----- PLUGINS ----
------------------
-
--- split-monitor-workspaces, vendored as a git submodule in ./plugins.
--- Hyprland's default package.path is relative to the compositor's cwd, so use absolute paths.
--- local home = os.getenv("HOME")
--- package.path = package.path
--- 	.. ";"
--- 	.. home
--- 	.. "/.config/hypr/plugins/?.lua"
--- 	.. ";"
--- 	.. home
--- 	.. "/.config/hypr/plugins/?/init.lua"
---
--- local smw = require("split-monitor-workspaces")
-
 ------------------
 ---- MONITORS ----
 ------------------
@@ -35,30 +10,19 @@ hl.monitor({
 	scale = "1",
 })
 
--- hl.monitor({
--- 	output = "DP-1",
--- 	mode = "2560x1440@144",
--- 	position = "2560x0",
--- 	scale = "1",
--- })
---
--- hl.monitor({
--- 	output = "DP-2",
--- 	mode = "2560x1440@144",
--- 	position = "0x0",
--- 	scale = "1",
--- })
-
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 -- Set programs that you use
-local terminal = "kitty"
+local terminal = [[
+    for term in xdg-terminal-exec kitty ghostty alacritty foot wezterm gnome-terminal xterm; do
+        if command -v "$term" > /dev/null; then
+            exec "$term"
+        fi
+    done
+]]
 local fileManager = "thunar"
--- local rofiDir = home .. "/.config/rofi/launchers/type-1"
--- local rofiTheme = "style-5"
--- local menu = "rofi -show drun -theme " .. rofiDir .. "/" .. rofiTheme .. ".rasi"
 local menu = "rofi -show drun"
 
 -------------------
@@ -219,7 +183,7 @@ hl.config({
 
 hl.config({
 	misc = {
-		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
+		force_default_wallpaper = 0, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
 	},
 })
